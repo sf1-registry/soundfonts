@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ntonyx-synth-bass",
+  "name": "NTONYX Synth Bass",
+  "description": "Synth bass in stereo, as three instruments: normal, soft and bright",
+  "author": "NTONYX",
+  "license": "LicenseRef-NTONYX-Free",
+  "copyright": "Copyright 2001 NTONYX, http://ntonyx.com",
+  "sourceSha256": "2fa20708c004e348da92a7fb1e27b94533498b32f57caa3736f2d0a9820755b4",
+  "splitterVersion": 2,
+  "commit": "debe285111e55420a7037cef26a0151ad0822163",
+  "acceptedAt": "2026-12-26T23:24:54.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261226.232454",
+  "instruments": [
+    {
+      "id": "synthbass",
+      "name": "SynthBass",
+      "format": "sf3",
+      "sha256": "d962caf71a8306bb121a87c79d06fcc688af3ff30d8284d5f0fe9a5ebb64571f",
+      "sound": "cc9556b8ea2407f482ce26f2f1af8c69",
+      "samples": [
+        "0ca8ff965abd20f30530db6ef6e6e2b1",
+        "19485908d86bf9d4b28cb209425248f6",
+        "1b5e4e2549ddcffe7fbb6ad9fdd77e77",
+        "1fd6ee3debda13a3bc2ddc610c4a8efd",
+        "404739061a10e79592eb7f5b53f08814",
+        "596e2b4bc166737eb04f9a4c5f0d2fa3",
+        "6d75b49b505a1bc84cc7bf1aafbe6a63",
+        "a25e9b891bec9f26becccf2107bd743c"
+      ]
+    },
+    {
+      "id": "synth-bass-soft",
+      "name": "Synth Bass Soft",
+      "format": "sf3",
+      "sha256": "ebda84ac2febec9ed3b7a6e689d9b815ee7d4bcf60a7a6813daf9ee1d6878ed9",
+      "sound": "6d83cbd58ce02dfe9950d58d85ee4c3d",
+      "samples": [
+        "0ca8ff965abd20f30530db6ef6e6e2b1",
+        "19485908d86bf9d4b28cb209425248f6",
+        "1b5e4e2549ddcffe7fbb6ad9fdd77e77",
+        "1fd6ee3debda13a3bc2ddc610c4a8efd",
+        "404739061a10e79592eb7f5b53f08814",
+        "596e2b4bc166737eb04f9a4c5f0d2fa3",
+        "6d75b49b505a1bc84cc7bf1aafbe6a63",
+        "a25e9b891bec9f26becccf2107bd743c"
+      ]
+    },
+    {
+      "id": "synth-bass-bright",
+      "name": "Synth Bass Bright",
+      "format": "sf3",
+      "sha256": "af106b59521bffafd66868e0fc29ae772af7b47118249778a60ca340f8bd9710",
+      "sound": "a321b92f562c0fd7933efb7056c6e8d5",
+      "samples": [
+        "0ca8ff965abd20f30530db6ef6e6e2b1",
+        "19485908d86bf9d4b28cb209425248f6",
+        "1b5e4e2549ddcffe7fbb6ad9fdd77e77",
+        "1fd6ee3debda13a3bc2ddc610c4a8efd",
+        "404739061a10e79592eb7f5b53f08814",
+        "596e2b4bc166737eb04f9a4c5f0d2fa3",
+        "6d75b49b505a1bc84cc7bf1aafbe6a63",
+        "a25e9b891bec9f26becccf2107bd743c"
+      ]
+    }
+  ]
+}
