@@ -1,0 +1,52 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ntonyx-elp-piano-mdx7",
+  "name": "NTONYX ELP Piano MDX7",
+  "description": "Electric piano made from Yamaha DX7 voices",
+  "author": "NTONYX",
+  "license": "LicenseRef-NTONYX-Free",
+  "copyright": "Copyright 2001 NTONYX, http://ntonyx.com",
+  "sourceSha256": "537ec01bac7a36d0a9cc644112361dafd9d582ba9c02980832a4b1cd24aa2a0b",
+  "splitterVersion": 2,
+  "commit": "90e5553d14e6989851ff64aec620a48ce8a7b25d",
+  "acceptedAt": "2026-12-26T23:24:08.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261226.232408",
+  "instruments": [
+    {
+      "id": "elp-piano-mdx7",
+      "name": "ELP Piano MDX7",
+      "format": "sf3",
+      "sha256": "0c810bc93429a73c3aaf4d17800cd8abd8dbcc86bf624a1af00aa2e11329e3fe",
+      "sound": "4866acf1ddffb592bb37bef146157241",
+      "samples": [
+        "01386a65fcb5d969cd3d1a3ea9f20cd6",
+        "02809327d48ed988ea6a4b310da76012",
+        "1547c0b43d2ba2a66770947609006be2",
+        "2a4f56503b0e705b36703a95453815c7",
+        "40ffa375ce7ef4171cda3cc714e681db",
+        "4c1f4500a65b4a5b6fba9885c2557710",
+        "4d2e2c33507fcf750add6ad67eb6558e",
+        "4f2f1e6fbe72f68fc96628aefa1597fd",
+        "5238772e5c56b95cd337a7b8420edc02",
+        "68914110bcf18ff8cc86a252112eeb63",
+        "7bdab38d0c60d799a0f45a38c11f270d",
+        "82e000e0e64a0b1b03dd56b94a154668",
+        "956f5160cbe6476a5808954ad875e161",
+        "a2c3fe091ad5a3be295fee338e1fc55c",
+        "b8685d9496a4ed0b7dc3f25485cd739d",
+        "bc2132bd44ec81e9d3f7985b8f9fd0f6",
+        "be71f99d0bfc8ed7e1ee950ab0e39261",
+        "c2064bcf4044594d580dc0081721554d",
+        "c2089d7e3d44de058dabf8928bf1e0a4",
+        "c9476d80c1ba2ada0165a50ae17e2518",
+        "d6a678b411fa34e486badcf772988735",
+        "dced97da3e2f3a45cbf12982ece9cb4e",
+        "df4245a12f13701395084813bf02869a",
+        "e22ae658ee1c1db4240c8c7b3d5b29fc"
+      ]
+    }
+  ]
+}
