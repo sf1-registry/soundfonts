@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ntonyx-fretless-bass",
+  "name": "NTONYX Fretless Bass Stereo",
+  "description": "Fretless bass in stereo",
+  "author": "NTONYX",
+  "license": "LicenseRef-NTONYX-Free",
+  "copyright": "Copyright 2001 NTONYX, http://ntonyx.com",
+  "sourceSha256": "98fd22f4042e7239603ab7a396e08e048e4c854c7caa3485491cc0ad12008f17",
+  "splitterVersion": 2,
+  "commit": "abd5a5e4fdc81564fdf5607f860597f7a8b3a57c",
+  "acceptedAt": "2026-12-26T23:24:19.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261226.232419",
+  "instruments": [
+    {
+      "id": "fretlessbass",
+      "name": "FretlessBass",
+      "format": "sf3",
+      "sha256": "aaf7cdbf7470612a2cb583e9c1d22ed59c1e0215b891d55b54a186f37763c9dd",
+      "sound": "bab879e8ce5d04b26a4ef947b5cd2d9f",
+      "samples": [
+        "18400b7fa52969d4bf3327639c9a2237",
+        "1b777db5da3344b11f1c2f619ce8da52",
+        "248e0cf9d57a8ec98c9244ad4be19e0c",
+        "24cda2f02f206c4b144f36aa78973c82",
+        "2a6bb6be12edfdd6dc1238c88f68a8ae",
+        "348aa76dac62a652ee70ccf2bec81b78",
+        "3c23ed8ba865e4050f742928d24bdb5a",
+        "3f4fd4bb7f7453c08c245a721cbd899f",
+        "4a548095ce069f63e40d46e9d5a5807b",
+        "69de3879a30378391549b675f11bfbb5",
+        "7216b1e905292a4f95836d6f886de502",
+        "ba4d1e6633e097b65b27772410c2057c"
+      ]
+    }
+  ]
+}
