@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ntonyx-crazy-crystal-mdx7",
+  "name": "NTONYX Crazy Crystal MDX7",
+  "description": "Crystal sound and a pad, made from Yamaha DX7 voices",
+  "author": "NTONYX",
+  "license": "LicenseRef-NTONYX-Free",
+  "copyright": "Copyright 2001 NTONYX, http://ntonyx.com",
+  "sourceSha256": "c75838bb5d8fabdb615ee063ce22be51e9daecbf77cf8335375983fd2140c980",
+  "splitterVersion": 2,
+  "commit": "e3a5b59d1a923055b821af44187738b7b0822351",
+  "acceptedAt": "2026-12-26T23:24:03.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261226.232403",
+  "instruments": [
+    {
+      "id": "crazy-crystal-mdx7",
+      "name": "Crazy Crystal MDX7",
+      "format": "sf3",
+      "sha256": "d18c8224024bb19e54a1c5812aa5718d46d59ce57ea347a74263a9cc9f0f2f26",
+      "sound": "5c02fd486267505659853b9077cba35b",
+      "samples": [
+        "3c39096904ff3b3d6f1eda7e2082c8f3",
+        "91b56848fb8e08900d6b1d8b3aa70431",
+        "9ed454f445c8f6c2872dbdbe73adb2f5",
+        "9efacfdc4750e28677a3f2b888013ffb",
+        "b5db8bfd307284b17f54862e7be341cc",
+        "c230997905ed690ef5102c1b3fb72ed5",
+        "d42c2118a142b50b3f29dc398c9e887e",
+        "ebfc66faee8d10db75700cd853b1a00a"
+      ]
+    },
+    {
+      "id": "crazy-crystal-pad",
+      "name": "Crazy Crystal Pad",
+      "format": "sf3",
+      "sha256": "b109d56e9302f86b6f86c36374a1ca095749727e72bcee3ac06a2d9f7bc11409",
+      "sound": "cceced9dba09711880c4dee6486ac4f4",
+      "samples": [
+        "3c39096904ff3b3d6f1eda7e2082c8f3",
+        "91b56848fb8e08900d6b1d8b3aa70431",
+        "9ed454f445c8f6c2872dbdbe73adb2f5",
+        "9efacfdc4750e28677a3f2b888013ffb",
+        "b5db8bfd307284b17f54862e7be341cc",
+        "c230997905ed690ef5102c1b3fb72ed5",
+        "d42c2118a142b50b3f29dc398c9e887e",
+        "ebfc66faee8d10db75700cd853b1a00a"
+      ]
+    }
+  ]
+}
