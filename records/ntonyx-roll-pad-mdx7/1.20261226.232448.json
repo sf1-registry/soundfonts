@@ -1,0 +1,42 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ntonyx-roll-pad-mdx7",
+  "name": "NTONYX Roll Pad MDX7",
+  "description": "Synthetic pad made from Yamaha DX7 voices",
+  "author": "NTONYX",
+  "license": "LicenseRef-NTONYX-Free",
+  "copyright": "Copyright 2001 NTONYX, http://ntonyx.com",
+  "sourceSha256": "419875b8845a4d43ec1c8b1e665b6e3f2571811f29bafa4f23397bf70be57cf1",
+  "splitterVersion": 2,
+  "commit": "0ae559d26afcb937bc6cfba8245f65367de9bc49",
+  "acceptedAt": "2026-12-26T23:24:48.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261226.232448",
+  "instruments": [
+    {
+      "id": "roll-pad-mdx7",
+      "name": "Roll Pad MDX7",
+      "format": "sf3",
+      "sha256": "2324ee3089ac1796737d355bca578e890e16d23d7bfbba8fe3a3875b6ccb4b79",
+      "sound": "1b743abe6f3e29e5b26c97c3cb421ec6",
+      "samples": [
+        "037793980a53095ff076b8f70ae00deb",
+        "380fef0ea0d067a4310fa377924b930a",
+        "562903a19030f32cff04d75e5583cc0c",
+        "6ca2fcc7fd9a90bec5b6ac23e4d10340",
+        "86e2264c5fffb1deed56a6de3c6f6ad5",
+        "98b3041c22ab622058927921bb89b1c9",
+        "98bc137ac729300f8c65c3836d06f4e1",
+        "b10504465eae4bb2a64fedec61ac5934",
+        "b83abe70c4e350cbd23c0eb25ae5ffc4",
+        "b9e0148dfbab47257dafaa2df5dbed1b",
+        "c18a62494b7e34e33886af82d20c1e30",
+        "c40b351b151b2d97ab39b11b36f8d358",
+        "cea3b636307c32a4096368a99b2a8017",
+        "f65856f29b3615b5dba30fb3dd58c94b"
+      ]
+    }
+  ]
+}
