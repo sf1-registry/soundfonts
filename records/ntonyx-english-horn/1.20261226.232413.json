@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ntonyx-english-horn",
+  "name": "NTONYX English Horn",
+  "description": "English horn in stereo",
+  "author": "NTONYX",
+  "license": "LicenseRef-NTONYX-Free",
+  "copyright": "Copyright 2001 NTONYX, http://ntonyx.com",
+  "sourceSha256": "c2b0d24dd15f77beea5f5be24f68fb9644fedee8cbac4a0db7f657646bd70d08",
+  "splitterVersion": 2,
+  "commit": "f9c32b766de8a93033b08b36d39fbaa9c025f93e",
+  "acceptedAt": "2026-12-26T23:24:13.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261226.232413",
+  "instruments": [
+    {
+      "id": "english-horn",
+      "name": "English Horn",
+      "format": "sf3",
+      "sha256": "5f74dd06e878680c1073af34fbf9e50de2f8439566a42d7b754ceb14d0d1f7f9",
+      "sound": "5547641b4a6ec5d3ba2ed6d282f44784",
+      "samples": [
+        "0fa0cfe0a2b37d9e3ac8dda124421a95",
+        "2b8d8e177799e835ce827dc1c3abb171",
+        "57627fe44dd3813b981828a201847a94",
+        "59d963536ecc4a63dd83019527728212",
+        "5ec3132ebdf203e64c5c90dfcb101f4f",
+        "90a11b6ec1712a1d1450c2489c64aca7",
+        "9781f787d5595ebc9de2f677fc0becb4",
+        "a98865412a173126ddaf3e953d570e07",
+        "ab5d493ba3156b2172ac79b3d19ae118",
+        "ca60f676c61576138b9afb835c13aa72",
+        "d6f80197fe09ff280f66bc677879f9c2",
+        "f0a7f8215ea14b3d5fa5f00480d67536"
+      ]
+    }
+  ]
+}
