@@ -1,0 +1,36 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ntonyx-clean-guitar",
+  "name": "NTONYX Clean Guitar",
+  "description": "Clean electric guitar",
+  "author": "NTONYX",
+  "license": "LicenseRef-NTONYX-Free",
+  "copyright": "Copyright 2001 NTONYX, http://ntonyx.com",
+  "sourceSha256": "dda71be4f612d7d8cc4a78e6c2fe011d9a25a06c7684e30d909b36a87787d22f",
+  "splitterVersion": 2,
+  "commit": "82b0191354362414701a33fa8e8b82b98dfbb406",
+  "acceptedAt": "2026-12-26T23:23:58.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261226.232358",
+  "instruments": [
+    {
+      "id": "clean-guitar",
+      "name": "Clean Guitar",
+      "format": "sf3",
+      "sha256": "3f8bca4a31e7873d1260e9c44e5031011b3000250579cea51c775d440ab45f76",
+      "sound": "4c86ad69aadac218f6f4597a34a6c3a8",
+      "samples": [
+        "23f2b667e6f51895ec66aa8b5043967a",
+        "3f924ce65f613dcaeba39906cfe65c2e",
+        "4b253049c8fe07db8b5048b54c48110b",
+        "60bcca9b189972acca502a84c5fab369",
+        "8d1ac87b5d365ca1deb71b57ae6a2d34",
+        "a40516d0f92a11018c7777b8cbfc59e7",
+        "a8b8216e442b002a86cdf1016c41d451",
+        "c8a036f23f8b1093f87bfa2a339d754d"
+      ]
+    }
+  ]
+}
