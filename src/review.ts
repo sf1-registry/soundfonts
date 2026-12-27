@@ -1,4 +1,5 @@
 import type { SubmittedFont } from "./font.ts"
+import { isSameLicense } from "./license.ts"
 import { holderOf, type NameTransfers } from "./names.ts"
 import {
   type FontRecord,
@@ -94,7 +95,7 @@ export function checkTime(
  * welcome, copies are not.
  */
 export function compareWithRecords(
-  font: Pick<SubmittedFont, "id" | "license">,
+  font: Pick<SubmittedFont, "id" | "license" | "licenseText">,
   instruments: readonly SplitInstrument[],
   records: readonly FontRecord[],
   isReviewed: boolean,
@@ -121,11 +122,11 @@ export function compareWithRecords(
     const overlap = Math.max(part, shared / otherSamples.size)
     if (
       overlap >= suspiciousOverlap &&
-      other.license !== font.license &&
+      !isSameLicense(other, font) &&
       !isReviewed
     ) {
       throw new NeedsReviewError(
-        `${shared} of its ${samples.size} samples are also in ${shortName(other)}, which has the license ${other.license} instead of ${font.license}`,
+        `${shared} of its ${samples.size} samples are also in ${shortName(other)}, ${other.license === font.license ? "which has another custom license" : `which has the license ${other.license} instead of ${font.license}`}`,
       )
     }
     related.set(other.id, Math.max(related.get(other.id) ?? 0, part))

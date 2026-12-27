@@ -61,6 +61,9 @@ are left to people, also those that change a record.
 
 - **Whether a SoundFont is the original.** `fluidr3` is what its first submitter calls it, no more.
   Maintainers recommend files.
+- **What a license says.** Any text is accepted. The registry only compares it with the well-known
+  licenses, so that nothing is called MIT that is not. Whether it allows to publish the SoundFont
+  is the responsibility of the submitter.
 - **Whether the license is true.** Copies of what is in the registry are found, others are not.
 
 ## Copies and forks
@@ -70,5 +73,6 @@ modulators. Names, credits, programs and the layout of the file have no influenc
 sample at all gives another fingerprint: this finds copies, not imitations.
 
 - All instruments are in one other SoundFont: rejected.
-- 10% or more of the samples are shared, with another license: a maintainer decides.
+- 10% or more of the samples are shared, with another license: a maintainer decides. Custom
+  licenses are the same if they have the same words.
 - Some samples are shared: accepted, and a comment names the other SoundFonts.

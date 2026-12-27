@@ -5,7 +5,13 @@ import * as prompts from "@clack/prompts"
 import { type PreparedSubmission, prepareSubmission } from "./accept.ts"
 import { askForFile, askForInfo, CancelledError, confirm } from "./ask.ts"
 import { describeSoundFont } from "./describe.ts"
-import { acceptedLicenses, type FontInfo, fontInfoSchema } from "./font.ts"
+import {
+  type FontInfo,
+  fontInfoSchema,
+  licenseSchema,
+  spdxLicenses,
+} from "./font.ts"
+import { checkLicense, type LicenseFile, readLicenseFile } from "./license.ts"
 import { loadTransfers } from "./names.ts"
 import {
   createEntries,
@@ -34,7 +40,9 @@ Options of submit and check:
   --id <id>                 Lower-case letters, digits and hyphens
   --name <name>
   --author <name>
-  --license <license>       ${acceptedLicenses.join(", ")}
+  --license <license>       ${spdxLicenses.join(", ")}
+  --license-file <file>     For any other license: a text file with all of it. A well-known license is
+                            recognized, so --license is only needed for the GPL.
   --copyright <text>
   --description <text>      Optional: what it contains (default: what the SoundFont says)
   --edition <text>          Optional: what the author calls this edition, such as "v3.4 Final"
@@ -70,6 +78,7 @@ async function main() {
     allowPositionals: true,
     options: {
       ...infoOptions,
+      "license-file": string,
       owner: string,
       out: string,
       branch: string,
@@ -77,20 +86,28 @@ async function main() {
       help: { type: "boolean", short: "h" },
     },
   })
-  const { owner, out, branch, yes, help, ...info } = values
+  const {
+    owner,
+    out,
+    branch,
+    yes,
+    help,
+    "license-file": licensePath,
+    ...info
+  } = values
   const [command, path, ...rest] = positionals
   if (help) {
     console.log(usage)
   } else if (process.argv.length === 2 && canAsk) {
-    await submit(undefined, {}, {})
+    await submit(undefined, {}, undefined, {})
   } else if (path === undefined || rest.length > 0) {
     throw new Error(usage)
   } else if (command === "split" && out !== undefined) {
     await splitLocally(path, out)
   } else if (command === "check") {
-    await check(path, info, owner, out)
+    await check(path, info, licensePath, owner, out)
   } else if (command === "submit") {
-    await submit(path, info, { branch, yes })
+    await submit(path, info, licensePath, { branch, yes })
   } else {
     throw new Error(usage)
   }
@@ -99,9 +116,21 @@ async function main() {
 type GivenInfo = { [K in keyof typeof infoOptions]?: string | undefined }
 
 /** Reports everything that is missing or wrong at once */
-function parseInfo(given: GivenInfo, source: Uint8Array): FontInfo {
+async function parseInfo(
+  given: GivenInfo,
+  licenseFile: LicenseFile | undefined,
+  source: Uint8Array,
+): Promise<FontInfo> {
+  const [license, ...others] = licenseFile?.licenses ?? []
+  if (others.length > 0 && given.license === undefined) {
+    throw new Error(
+      `This license can be ${[license, ...others].join(" or ")}. Say which one with --license.`,
+    )
+  }
   const result = fontInfoSchema.safeParse({
     ...given,
+    license: given.license ?? license,
+    licenseText: licenseFile?.text,
     description: given.description ?? describeSoundFont(source, given.name),
   })
   if (!result.success) {
@@ -113,6 +142,7 @@ function parseInfo(given: GivenInfo, source: Uint8Array): FontInfo {
       `Some options are missing or wrong:\n${problems.join("\n")}`,
     )
   }
+  await checkLicense(result.data)
   return result.data
 }
 
@@ -125,6 +155,7 @@ const now = () => {
 async function submit(
   givenPath: string | undefined,
   given: GivenInfo,
+  licensePath: string | undefined,
   { branch, yes }: { branch?: string | undefined; yes?: boolean | undefined },
 ) {
   const hasQuestions = canAsk && !yes
@@ -136,7 +167,11 @@ async function submit(
   const path = givenPath ?? (await askForFile())
   const source = await readFile(path)
   // Before a download, so that a wrong option is reported at once
-  let info = hasQuestions ? undefined : parseInfo(given, source)
+  let licenseFile =
+    licensePath === undefined ? undefined : await readLicenseFile(licensePath)
+  let info = hasQuestions
+    ? undefined
+    : await parseInfo(given, licenseFile, source)
 
   step("Getting the names that are taken")
   const checkout = await checkOutMain()
@@ -149,8 +184,8 @@ async function submit(
     }
     if (info === undefined) {
       const { license, ...texts } = given
-      const parsed = fontInfoSchema.shape.license.safeParse(license)
-      info = await askForInfo(
+      const parsed = licenseSchema.safeParse(license)
+      const answers = await askForInfo(
         {
           ...(texts as Partial<FontInfo>),
           ...(parsed.success ? { license: parsed.data } : {}),
@@ -158,10 +193,13 @@ async function submit(
         source,
         submitter,
         registry,
+        licenseFile,
       )
+      info = answers.info
+      licenseFile = answers.licenseFile
       if (
         !(await confirm(
-          `Everybody will be able to download, change and share it under ${info.license}. Are you allowed to publish it like that?`,
+          `Everybody will be able to download, change and share it under ${info.license === "custom" ? "the license in your file" : info.license}. Are you allowed to publish it like that?`,
         ))
       ) {
         throw new CancelledError(
@@ -203,7 +241,7 @@ async function submit(
     if (hasQuestions) {
       prompts.log.success(url)
       prompts.log.message(
-        `The same without questions:\n${formatCommand(path, info)}`,
+        `The same without questions:\n${formatCommand(path, info, licenseFile?.path)}`,
       )
       prompts.outro(next)
     } else {
@@ -217,11 +255,16 @@ async function submit(
 async function check(
   path: string,
   given: GivenInfo,
+  licensePath: string | undefined,
   owner: string | undefined,
   out: string | undefined,
 ) {
   const source = await readFile(path)
-  const info = parseInfo(given, source)
+  const info = await parseInfo(
+    given,
+    licensePath === undefined ? undefined : await readLicenseFile(licensePath),
+    source,
+  )
   console.log(`Description: ${info.description}`)
   const records = await loadRecords(root)
   const submitter =
@@ -282,11 +325,18 @@ function describePrepared({ instruments, related }: PreparedSubmission) {
 const quote = (text: string) =>
   /^[\w./-]+$/.test(text) ? text : `'${text.replace(/'/g, "'\\''")}'`
 
-const formatCommand = (path: string, info: FontInfo) =>
+const formatCommand = (
+  path: string,
+  { licenseText: _, ...info }: FontInfo,
+  licensePath: string | undefined,
+) =>
   [
     "pnpm sf1 submit",
     quote(path),
     ...Object.entries(info).map(([key, value]) => `--${key} ${quote(value)}`),
+    ...(licensePath === undefined
+      ? []
+      : [`--license-file ${quote(licensePath)}`]),
     "--yes",
   ].join(" ")
 

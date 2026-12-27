@@ -4,7 +4,13 @@ import { homedir } from "node:os"
 import * as prompts from "@clack/prompts"
 import type { Registry } from "./accept.ts"
 import { describeSoundFont, readInfo } from "./describe.ts"
-import { acceptedLicenses, type FontInfo, fontInfoSchema } from "./font.ts"
+import {
+  type FontInfo,
+  fontInfoSchema,
+  type License,
+  spdxLicenses,
+} from "./font.ts"
+import { type LicenseFile, readLicenseFile } from "./license.ts"
 import { holderOf } from "./names.ts"
 import type { Submitter } from "./review.ts"
 import { slugify } from "./slug.ts"
@@ -33,12 +39,14 @@ export function readTypedPath(text: string): string {
 }
 
 /** Not prompts.path, which only takes paths below the current directory */
-export async function askForFile() {
+export async function askForFile(
+  message = "Which SoundFont? Type its path, or drop the .sf2 file here",
+) {
   const isFile = (path: string) =>
     statSync(path, { throwIfNoEntry: false })?.isFile() === true
   const text = await ask(
     prompts.text({
-      message: "Which SoundFont? Type its path, or drop the .sf2 file here",
+      message,
       validate: (value = "") =>
         isFile(readTypedPath(value)) ? undefined : "There is no such file",
     }),
@@ -46,16 +54,10 @@ export async function askForFile() {
   return readTypedPath(text)
 }
 
-const licenseHints: Partial<Record<FontInfo["license"], string>> = {
+const licenseHints: Partial<Record<License, string>> = {
   "CC0-1.0": "everybody can do everything",
   "CC-BY-4.0": "users have to name the author",
   "CC-BY-SA-4.0": "the same, and changed versions keep this license",
-  "LicenseRef-GeneralUser-GS-2.0":
-    "only GeneralUser GS and what is made from it",
-  "LicenseRef-NTONYX-Free":
-    "only the free SoundFonts of NTONYX and what is made from them",
-  "LicenseRef-Ethan-Winer":
-    "only the SoundFonts of Ethan Winer and what is made from them",
 }
 
 /** Asks for what is missing. The SoundFont itself often has the answers. */
@@ -64,9 +66,10 @@ export async function askForInfo(
   source: Uint8Array,
   submitter: Submitter,
   { records, transfers }: Registry,
-): Promise<FontInfo> {
+  givenLicenseFile?: LicenseFile,
+): Promise<{ info: FontInfo; licenseFile: LicenseFile | undefined }> {
   const askForText = async (
-    field: Exclude<keyof FontInfo, "license">,
+    field: Exclude<keyof FontInfo, "license" | "licenseText">,
     message: string,
     suggestion = "",
     check: (value: string) => string | undefined = () => undefined,
@@ -123,7 +126,16 @@ export async function askForInfo(
     "Who made it?",
     firstOf("IENG")?.slice(0, 100).trim(),
   )
-  const license = given.license ?? (await askForLicense())
+  // For a custom one, the name is not enough
+  const knownLicense = given.license === "custom" ? undefined : given.license
+  const answer = givenLicenseFile ?? knownLicense ?? (await askForLicense())
+  const licenseFile = typeof answer === "string" ? undefined : answer
+  const license =
+    typeof answer === "string"
+      ? answer
+      : knownLicense !== undefined && answer.licenses.includes(knownLicense)
+        ? knownLicense
+        : await askWhich(answer.licenses)
   const copyright = await askForText(
     "copyright",
     "Its copyright notice",
@@ -145,24 +157,29 @@ export async function askForInfo(
       )
     )?.trim()
   return {
-    id,
-    ...(edition ? { edition } : {}),
-    name,
-    description,
-    author,
-    license,
-    copyright,
+    info: {
+      id,
+      ...(edition ? { edition } : {}),
+      name,
+      description,
+      author,
+      license,
+      ...(licenseFile === undefined ? {} : { licenseText: licenseFile.text }),
+      copyright,
+    },
+    licenseFile,
   }
 }
 
-async function askForLicense(): Promise<FontInfo["license"]> {
-  const common = Object.keys(licenseHints).slice(0, 3) as FontInfo["license"][]
+/** Returns a well-known license, or the file with the text of one */
+async function askForLicense(): Promise<License | LicenseFile> {
+  const common = Object.keys(licenseHints) as License[]
   const license = await ask(
-    prompts.select<FontInfo["license"] | "other">({
+    prompts.select<License | "unknown">({
       message: "Which license does it have?",
       maxItems: 10,
       options: [
-        ...[...new Set([...common, ...acceptedLicenses])].map((value) => {
+        ...[...new Set([...common, ...spdxLicenses])].map((value) => {
           const hint = licenseHints[value]
           return {
             value,
@@ -170,14 +187,50 @@ async function askForLicense(): Promise<FontInfo["license"]> {
             ...(hint === undefined ? {} : { hint }),
           }
         }),
-        { value: "other", label: "Another one, or I do not know" },
+        {
+          value: "custom",
+          label: "Another one",
+          hint: "you need a text file with all of it",
+        },
+        { value: "unknown", label: "I do not know" },
       ],
     }),
   )
-  if (license === "other") {
+  if (license === "unknown") {
     throw new CancelledError(
       "The registry only takes SoundFonts that everybody may change and share. To use yours without the registry, run: pnpm sf1 split <file.sf2> --out <directory>",
     )
   }
-  return license
+  if (license !== "custom") {
+    return license
+  }
+  for (;;) {
+    const file = await askForFile(
+      "Where is its text? Type the path, or drop a text file here",
+    )
+    try {
+      return await readLicenseFile(file)
+    } catch (e) {
+      prompts.log.warn((e as Error).message)
+    }
+  }
+}
+
+/** The text of the GPL does not say which one it is */
+async function askWhich(licenses: readonly License[]): Promise<License> {
+  const [only, ...others] = licenses
+  if (only !== undefined && others.length === 0) {
+    prompts.log.info(
+      only === "custom"
+        ? "This is not one of the well-known licenses. The SoundFont is published with the text."
+        : `This is ${only}`,
+    )
+    return only
+  }
+  return ask(
+    prompts.select<License>({
+      message: "Which one is it?",
+      options: licenses.map((value) => ({ value, label: value })),
+    }),
+  )
 }
