@@ -1,0 +1,42 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ntonyx-warm-lead-mdx7",
+  "name": "NTONYX Warm Lead MDX7",
+  "description": "Synthetic lead made from Yamaha DX7 voices",
+  "author": "NTONYX",
+  "license": "LicenseRef-NTONYX-Free",
+  "copyright": "Copyright 2001 NTONYX, http://ntonyx.com",
+  "sourceSha256": "14f2419826db36dee6357174768499d04e6960ecc1551ab419f31a966042b0e8",
+  "splitterVersion": 2,
+  "commit": "49a059ce2da96a4eab546a1df076169253c9ba03",
+  "acceptedAt": "2026-12-26T23:24:58.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261226.232458",
+  "instruments": [
+    {
+      "id": "warm-lead-mdx7",
+      "name": "Warm Lead MDX7",
+      "format": "sf3",
+      "sha256": "98e397f8f24708de539c66bdf9fcceda1a45b1de8bc69497f72da651355afdab",
+      "sound": "fcbe2a7eb0a12ad281f2aea5a17e6d91",
+      "samples": [
+        "31d9c29c98fab471f83ad817b41c3f2e",
+        "3842cdfc5957bc0bfa5838f21b3da837",
+        "38ca991bc8a427be32955f2ae72411e2",
+        "607d1f6cd61bc7d625fffd1f6167f235",
+        "83ce806585cf5d70d64a22eea2f4716e",
+        "8a499c386577250f713f84fc0da2ca1d",
+        "8ec2068063f907edd45c101c62043e65",
+        "95a6082b07ac3be68836dad3b5f1bc14",
+        "9988d574171e690beca64de049c09223",
+        "a09e13ee990d5080d082e72a8345aada",
+        "a68f9a021ca32f62cdc6650cb74fcc0f",
+        "da0a8e3c11df08280d515d46f365a722",
+        "dd3eb2bf2d503caf792aa214192fd2e7",
+        "ea0edd75971ff314bd5275f3bc295d6b"
+      ]
+    }
+  ]
+}
