@@ -1,0 +1,34 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ethan-winer-wind-chimes",
+  "name": "Ethan Winer Wind Chimes",
+  "description": "Wind chimes in stereo: three sweeps at different speeds",
+  "author": "Ethan Winer",
+  "license": "LicenseRef-Ethan-Winer",
+  "copyright": "Ethan Winer, https://ethanwiner.com",
+  "sourceSha256": "47cf2158512b9ecb86722956ada1a69fa1d692f143dea67183bab43cf0d6edf2",
+  "splitterVersion": 2,
+  "commit": "aab6e5237e1a8ee1791890887659beef5d063cb3",
+  "acceptedAt": "2026-12-27T23:03:37.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261227.230337",
+  "instruments": [
+    {
+      "id": "ethan-s-wind-chimes",
+      "name": "Ethan's Wind Chimes",
+      "format": "sf3",
+      "sha256": "db7a2ba7e4e21f4d17d483923b810ab7bdee94522d67a9cc5bf64af15cc11434",
+      "sound": "96f28ba16f7b72410351f47464c5b7c5",
+      "samples": [
+        "02d2868deb7ea9a9416ba624c1a27417",
+        "7b0f85c250f489fc5959749617cde806",
+        "b5ef5db4de35231dcb1871f6e37401aa",
+        "d4a854f2ac2146863dc2a1c8af1e950d",
+        "d983f0896f4c62823738e5c886963261",
+        "f4a131a84acd54b44341041545acba77"
+      ]
+    }
+  ]
+}
