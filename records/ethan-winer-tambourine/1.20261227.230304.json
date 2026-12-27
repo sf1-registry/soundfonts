@@ -1,0 +1,32 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ethan-winer-tambourine",
+  "name": "Ethan Winer Tambourine",
+  "description": "Tambourine in stereo: single hits and shakes",
+  "author": "Ethan Winer",
+  "license": "LicenseRef-Ethan-Winer",
+  "copyright": "Ethan Winer, https://ethanwiner.com",
+  "sourceSha256": "a3d6116e7ce47b6c62defc727e1c12d60cfac6f549840b00c3a7c1cae63d2e2c",
+  "splitterVersion": 2,
+  "commit": "fe35fc364c9e49f9933e47b67f85d4f74c631885",
+  "acceptedAt": "2026-12-27T23:03:04.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261227.230304",
+  "instruments": [
+    {
+      "id": "ethan-s-tambourine",
+      "name": "Ethan's Tambourine",
+      "format": "sf3",
+      "sha256": "00a4d3426084a8fcb2c01a4abc42c59dea08a660ab7c5cc1ed7d3577a492887f",
+      "sound": "1c31991864db90beb14853c39bac37eb",
+      "samples": [
+        "40264b1d8c1f471fb9e47bc833f19757",
+        "449606d5a38240f10d2bd375f6808d19",
+        "61714f70e732f6f506222addd60de422",
+        "a570e37b420e1df2ff4fcd41aeef30ba"
+      ]
+    }
+  ]
+}
