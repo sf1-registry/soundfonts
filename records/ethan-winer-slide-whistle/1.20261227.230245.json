@@ -1,0 +1,85 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ethan-winer-slide-whistle",
+  "name": "Ethan Winer Slide Whistle",
+  "description": "Six slides of a slide whistle in stereo, up and down at three speeds",
+  "author": "Ethan Winer",
+  "license": "LicenseRef-Ethan-Winer",
+  "copyright": "Ethan Winer, https://ethanwiner.com",
+  "sourceSha256": "29293180caf1d0690799d5ffb6881ba5af7fcb53bc8b13a5fb963fd5c297252a",
+  "splitterVersion": 2,
+  "commit": "1f9275be9c45d7d741fcbe8ad0e8e0bba51e5366",
+  "acceptedAt": "2026-12-27T23:02:45.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261227.230245",
+  "instruments": [
+    {
+      "id": "up-slow",
+      "name": "Up Slow",
+      "format": "sf3",
+      "sha256": "b9e6ac170b08cad1a4b492966fdba117e37259cc69abdf9129a9db49ff67c4d6",
+      "sound": "d881c87068bcd2cae0580a449747bf6e",
+      "samples": [
+        "6f901050ed99da3d7d1ddcb5222029e9",
+        "d76db7df76c8c8de08f0326dc3a36a87"
+      ]
+    },
+    {
+      "id": "up-fast",
+      "name": "Up Fast",
+      "format": "sf3",
+      "sha256": "ff49335592a7993cf89749dff4973662d86a2e269472e41c47022c3329bb35dc",
+      "sound": "2337ab3707d73e07779f08b97c44c7dc",
+      "samples": [
+        "613cf1f0366a72f90a5b2c66fb5642cf",
+        "8392945f1a6662b6201e4193f3b9a022"
+      ]
+    },
+    {
+      "id": "up-faster",
+      "name": "Up Faster",
+      "format": "sf3",
+      "sha256": "982b61eb3ff543a3a8674e79624261d0177c947fd86fa845ac28c7013c65ea26",
+      "sound": "11a02e898cbfb46cb0b062dc6c41e979",
+      "samples": [
+        "53791c114ba59cd0acfc04573281fb30",
+        "e03eff2f11180a179b4e29e19dfdaa0f"
+      ]
+    },
+    {
+      "id": "down-slow",
+      "name": "Down Slow",
+      "format": "sf3",
+      "sha256": "6a89ba0d7556509e2f1513b0f0339d1c0b046ec83af3a511609b160d4ea00471",
+      "sound": "a0e4ce74020b8d6bef4deeb61829e2be",
+      "samples": [
+        "6ffecfbe53ead611fba52e50d9b4d2b6",
+        "e8a34e757aa413a4c402ae037ebcfdc3"
+      ]
+    },
+    {
+      "id": "down-fast",
+      "name": "Down Fast",
+      "format": "sf3",
+      "sha256": "31d42abc691ad7f5802c000a72a14ed132db6189d2f0ea421faa6225cff6d0a3",
+      "sound": "c9eef366318c702bbdb55edfbc56dff9",
+      "samples": [
+        "2513bfc7856508ea51bbe487cf22431a",
+        "3254e930e216e87ac2ea645b82be39ca"
+      ]
+    },
+    {
+      "id": "down-faster",
+      "name": "Down Faster",
+      "format": "sf3",
+      "sha256": "b0841851f55bcd3b543ddc8be7510aa73569899e58757d5d2099f7fc94e2f9ae",
+      "sound": "8f2560d68dd4f72bf9e7c53fe1fd9f9e",
+      "samples": [
+        "291cce62c7b970099fb28a8caaa81431",
+        "fe18e1d42ad36620380af101c1aa9b07"
+      ]
+    }
+  ]
+}
