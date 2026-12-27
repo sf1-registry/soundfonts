@@ -24,6 +24,8 @@ export const acceptedLicenses = [
   "LicenseRef-GeneralUser-GS-2.0",
   // Only for the free SoundFonts of NTONYX and what is made from them
   "LicenseRef-NTONYX-Free",
+  // Only for the SoundFonts of Ethan Winer and what is made from them
+  "LicenseRef-Ethan-Winer",
 ] as const
 
 export const limits = {
