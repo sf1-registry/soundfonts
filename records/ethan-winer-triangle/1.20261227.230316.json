@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ethan-winer-triangle",
+  "name": "Ethan Winer Triangle",
+  "description": "Triangle in stereo: a long sound and one that is cut short",
+  "author": "Ethan Winer",
+  "license": "LicenseRef-Ethan-Winer",
+  "copyright": "Ethan Winer, https://ethanwiner.com",
+  "sourceSha256": "dafa01d790106085618247ceac33990b3890621f7be1af22ad2b3e7e2f280ca4",
+  "splitterVersion": 2,
+  "commit": "0e3f60d4ab3e7afc0caf6bfb9e6b38240d9361e4",
+  "acceptedAt": "2026-12-27T23:03:16.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261227.230316",
+  "instruments": [
+    {
+      "id": "ethan-s-triangle",
+      "name": "Ethan's Triangle",
+      "format": "sf3",
+      "sha256": "e5aceabab74c6997cf3a4dd01c4cf717d25765ad865f70e4141ec5adfccd3f3d",
+      "sound": "fdc336b16d4024c8364cfd0defb82d26",
+      "samples": [
+        "6ceaf0ac6883f6fc8da5f641c57e17de",
+        "c75f5b62fe8fefb841341c7dd0d3a3e4"
+      ]
+    }
+  ]
+}
