@@ -1,0 +1,38 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ntonyx-pianino",
+  "name": "NTONYX Pianino",
+  "description": "Upright piano",
+  "author": "NTONYX",
+  "license": "LicenseRef-NTONYX-Free",
+  "copyright": "Copyright 2001 NTONYX, http://ntonyx.com",
+  "sourceSha256": "dc785d2a70b113ac0e108c617e1b6783bc526f45847f3d8ddd4a970c83f1ae96",
+  "splitterVersion": 2,
+  "commit": "ec6d5629d45021a02b0d7e7e0c19caf1c91d69ce",
+  "acceptedAt": "2026-12-26T23:24:30.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261226.232430",
+  "instruments": [
+    {
+      "id": "pianino",
+      "name": "Pianino",
+      "format": "sf3",
+      "sha256": "f013c2dad74a91b0431a77d5beb5d1af20741e65fa295c206dd8e3f4ed264396",
+      "sound": "e5df6d72ddf4181dc90b557820192204",
+      "samples": [
+        "0b79d24ff3de487155498fd385377ded",
+        "260ebb63b3b104766542c77424abef79",
+        "377647099c76944e36734efb7830f169",
+        "46782da23b17ecd010d255bd72631ecb",
+        "51eb9b62aaed33e2f98502db1e6c20c4",
+        "5cfc8485de128017013ed7a29024bc17",
+        "784819bcd32473d615db6383709ee5bb",
+        "d4db31dab85cfb63673bc810adeea7db",
+        "e26be3de5deb338aa4f25c3dfeffd73f",
+        "ece2214c2544fb6bb0dd300b4f01fe83"
+      ]
+    }
+  ]
+}
