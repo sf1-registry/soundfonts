@@ -54,6 +54,8 @@ const licenseHints: Partial<Record<FontInfo["license"], string>> = {
     "only GeneralUser GS and what is made from it",
   "LicenseRef-NTONYX-Free":
     "only the free SoundFonts of NTONYX and what is made from them",
+  "LicenseRef-Ethan-Winer":
+    "only the SoundFonts of Ethan Winer and what is made from them",
 }
 
 /** Asks for what is missing. The SoundFont itself often has the answers. */
