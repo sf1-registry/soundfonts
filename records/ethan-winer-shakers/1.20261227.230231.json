@@ -1,0 +1,48 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ethan-winer-shakers",
+  "name": "Ethan Winer Shakers",
+  "description": "Large and small shakers in stereo, struck and shaken",
+  "author": "Ethan Winer",
+  "license": "LicenseRef-Ethan-Winer",
+  "copyright": "Ethan Winer, https://ethanwiner.com",
+  "sourceSha256": "dc9ec70b7955ac83d741f9801fd386af86ac8d33a2f83eb32c37682c7a76892d",
+  "splitterVersion": 2,
+  "commit": "3db1ea8d9984de45fe145d0de173c4d1d3824bd4",
+  "acceptedAt": "2026-12-27T23:02:31.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261227.230231",
+  "instruments": [
+    {
+      "id": "ethan-s-shakers",
+      "name": "Ethan's Shakers",
+      "format": "sf3",
+      "sha256": "a9f42f5a01576cc52df19f8d3da3e69961488bebe1c722c7d6d5752bbb142dd0",
+      "sound": "afe69dbd7db739b77d0f28a7cd569447",
+      "samples": [
+        "0a654500f29b7df1373db640269995bb",
+        "2537cb5239773c1b7ef9dbd68dedca41",
+        "263a638f7951fc0e65628a450a18aad0",
+        "30d01774805545459aea2fd3a8562a6a",
+        "4aa59fc6834c933f994fca323d98a1ae",
+        "5e21304bacfbcefb89d36e4583bcb042",
+        "622c49d0462d2a004793458e7a9c0ed8",
+        "6c1f177d44455207e7f5acf77cd48ead",
+        "79c52e3efe12d9cad1f6be5aeb2200c6",
+        "7b80e66910104e630fe493f6fc14f2b4",
+        "7d92534954158592382c060e237f9374",
+        "98a9c5e40c112ca260cff0243b970a4e",
+        "9b0fa076cbb875d1cbfbd7204f070208",
+        "b1809d024bbbce01b4599b2b0ec963b6",
+        "c5a3140675f6cad6c12b716f92d12e99",
+        "c91d6240f29f7d1b81fb560d014970ae",
+        "c9fee2358a5c02d6acd5b11c1fa247d1",
+        "d06511aa591030cd552aa40ea9275333",
+        "db7290f9808b9e92750378f896b5b28b",
+        "f7c633395cb6aa2e9b0ee44637657e7a"
+      ]
+    }
+  ]
+}
