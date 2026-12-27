@@ -1,0 +1,115 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ethan-winer-sleigh-bells",
+  "name": "Ethan Winer Sleigh Bells",
+  "description": "Traditional and orchestral sleigh bells in stereo: hits, and slow and fast shakes",
+  "author": "Ethan Winer",
+  "license": "LicenseRef-Ethan-Winer",
+  "copyright": "Ethan Winer, https://ethanwiner.com",
+  "sourceSha256": "2b453511f67e18ef6b273362447705590ccbe6ad61ec6a8bf7a27f5bc39938b8",
+  "splitterVersion": 2,
+  "commit": "eae3c08a338c8fcbb7348fc3a0ec3eae17458d70",
+  "acceptedAt": "2026-12-27T23:02:38.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261227.230238",
+  "instruments": [
+    {
+      "id": "orchestra-hit",
+      "name": "Orchestra Hit",
+      "format": "sf3",
+      "sha256": "1ff179999648ecf190659f4577d6c7abf327adf1b69a83ff6b1c2d2aa6b24263",
+      "sound": "0c9539a174addef174675f80e9dc85d5",
+      "samples": [
+        "329d34ab8aecb8f1be237b7e76aaf3da",
+        "3b852bc0a8a99805c333fde80059f101",
+        "9491bab6e223adba8132bc47d219769b",
+        "d331112f26dce073a9cd7116d8c70779"
+      ]
+    },
+    {
+      "id": "traditional-hit",
+      "name": "Traditional Hit",
+      "format": "sf3",
+      "sha256": "88b6347c3ce4cfdb10586f775cf7d4685840265d3dea9319b4776f380da972f6",
+      "sound": "10d82c0c681dfe2f32f611d86e5b74ed",
+      "samples": [
+        "01f93c18c627080695695beac400853e",
+        "1f3cb33e6dbde31056671278176d2b1e",
+        "918097bb4435ff6cbe0a248aef7a40ad",
+        "dc9afcb649493c8e67a4675ce6c7470f"
+      ]
+    },
+    {
+      "id": "orchhit-fastrelease",
+      "name": "OrchHit FastRelease",
+      "format": "sf3",
+      "sha256": "c0223d4bcdc8ed5e010e1857100064a27322703cf27124348ab783c4bb430422",
+      "sound": "fc8d695ae7c29dc71adb02c939231be0",
+      "samples": [
+        "329d34ab8aecb8f1be237b7e76aaf3da",
+        "3b852bc0a8a99805c333fde80059f101",
+        "9491bab6e223adba8132bc47d219769b",
+        "d331112f26dce073a9cd7116d8c70779"
+      ]
+    },
+    {
+      "id": "tradhit-fastrelease",
+      "name": "TradHit FastRelease",
+      "format": "sf3",
+      "sha256": "1b96a63f43f01c16121e91a6d780d63d25f74eb18d01ea49c2ae4e8bf54ba13b",
+      "sound": "ea7645cc69e3330fcf4ffcf2ebcfe56a",
+      "samples": [
+        "01f93c18c627080695695beac400853e",
+        "1f3cb33e6dbde31056671278176d2b1e",
+        "918097bb4435ff6cbe0a248aef7a40ad",
+        "dc9afcb649493c8e67a4675ce6c7470f"
+      ]
+    },
+    {
+      "id": "orch-shake-slow",
+      "name": "Orch Shake Slow",
+      "format": "sf3",
+      "sha256": "34717edc8dd3c2b570433fd358f8a4c3e7434f025f54e9ef46c864b3506e9436",
+      "sound": "370eab171178d888228f9f5388776f2e",
+      "samples": [
+        "3be0bbae42e337b9a355b1cdef05e725",
+        "9b1c185ef28e27947f7ddb19a2ece2c7"
+      ]
+    },
+    {
+      "id": "orch-shake-fast",
+      "name": "Orch Shake Fast",
+      "format": "sf3",
+      "sha256": "e2c85a3d9cf3e6c2d56c0d0af413a5d8168edbd0bf7f2acf9e9c06316543fed5",
+      "sound": "a96487a08210a1c059e5ca4fe7bb7521",
+      "samples": [
+        "8cbd0eb7ed5e514a5287241c50566198",
+        "a1e5dcdcb11911aba6416569cca1b35f"
+      ]
+    },
+    {
+      "id": "trad-shake-slow",
+      "name": "Trad Shake Slow",
+      "format": "sf3",
+      "sha256": "9c360e1b9932242f748dbc6cd5c405bd656b780f9d3de92fcf51573d9b9ac2c8",
+      "sound": "fde0857a30e3e840ba0cdb563466e956",
+      "samples": [
+        "421bdfefc99977b7da8229ec15ae4167",
+        "ed059ef6b0933505aa3ec4665c980d02"
+      ]
+    },
+    {
+      "id": "trad-shake-fast",
+      "name": "Trad Shake Fast",
+      "format": "sf3",
+      "sha256": "5c27b654b97be8a1a8d4a32e3e1124fe3f2dfacc6b1fedaa31e1a6590d9e3650",
+      "sound": "b43871472e2e293b7cccc8241e5b26bf",
+      "samples": [
+        "1e9f845958445d29c652e835e87fd594",
+        "7523d3a843612b09f875a217c0d9c29a"
+      ]
+    }
+  ]
+}
