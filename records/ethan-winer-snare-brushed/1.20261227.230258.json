@@ -1,0 +1,45 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ethan-winer-snare-brushed",
+  "name": "Ethan Winer Brushed Snare",
+  "description": "Hits and rolls on a snare drum with brushes, in stereo, and a version with a fatter sound",
+  "author": "Ethan Winer",
+  "license": "LicenseRef-Ethan-Winer",
+  "copyright": "Ethan Winer, https://ethanwiner.com",
+  "sourceSha256": "2e49570b01f4554a6b648ffb9e85fae3815fc22184c7d299956901d2e3e15db2",
+  "splitterVersion": 2,
+  "commit": "776d010090da1be931d78a7b363eef2f7bc1925d",
+  "acceptedAt": "2026-12-27T23:02:58.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261227.230258",
+  "instruments": [
+    {
+      "id": "stereo-brushes",
+      "name": "Stereo Brushes",
+      "format": "sf3",
+      "sha256": "d8a9f845a7df7b46bd44d122125922871620ea595db840aebcc6248f82b72fc5",
+      "sound": "aee8e69117d204991f278b29b6064002",
+      "samples": [
+        "2ab370093b1c362f373594fef63ffcfd",
+        "4334be61f920f994645645572315f6b7",
+        "d61c2023f2e47f2030cf34b5d9831d9e",
+        "de235a3381cd853776c6a447167ba684"
+      ]
+    },
+    {
+      "id": "stereo-fat-brushes",
+      "name": "Stereo Fat Brushes",
+      "format": "sf3",
+      "sha256": "d94198e3f88d4669b998aaccbca03699df909667df670994c84d2a69f13cfad2",
+      "sound": "53f30e62abcb1a633172ec12c3d8065c",
+      "samples": [
+        "3eebcb0adaf822e4443fb94df341fef2",
+        "6fe2d32aa9b9edd287d5b913d4086a77",
+        "bd803b665dbbeb620141cdfbf4b12abf",
+        "cf3eb04ea9eace1fa96fba5f189168f9"
+      ]
+    }
+  ]
+}
