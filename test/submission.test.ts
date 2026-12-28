@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises"
 import {
   type BasicPreset,
   BasicSoundBank,
@@ -14,8 +15,14 @@ import { commentOnRejected } from "../src/ci/comments.ts"
 import { checkDelivery } from "../src/ci/delivery.ts"
 import { describeSoundFont } from "../src/describe.ts"
 import type { FontInfo } from "../src/font.ts"
-import { limits } from "../src/font.ts"
+import { limits, spdxLicenses } from "../src/font.ts"
 import { sha256 } from "../src/hash.ts"
+import {
+  checkLicense,
+  identifyLicense,
+  parseLicenseText,
+  readLicenseFile,
+} from "../src/license.ts"
 import { loadTransfers, type NameTransfers } from "../src/names.ts"
 import {
   createFontIndex,
@@ -160,6 +167,21 @@ describe("copies and forks", () => {
     })
   })
 
+  test("custom licenses are compared by their text", async () => {
+    const custom = (licenseText: string) =>
+      ({ license: "custom", licenseText }) as const
+    const { record } = await accept(
+      custom("Use it as you like."),
+      source,
+      context(alice),
+    )
+    const ctx = context(bob, [record])
+    await accept({ id: "fork", ...custom("Use it\nas you like") }, fork(), ctx)
+    await expect(
+      accept({ id: "fork", ...custom("Never sell it.") }, fork(), ctx),
+    ).rejects.toThrow("another custom license")
+  })
+
   test("the owner can submit another file under the same name", async () => {
     const ctx = context(alice, [accepted])
     await accept({ edition: "v9 (remix)" }, fork(), ctx)
@@ -239,6 +261,16 @@ describe("malicious input", () => {
     ["direction characters", { name: "a\u202eb" }],
     ["line breaks", { copyright: "a\nb" }],
     ["a license that is not on the list", { license: "Proprietary" }],
+    ["a custom license without its text", { license: "custom" }],
+    ["a text that is not the license", { licenseText: "Do what you want." }],
+    [
+      "an invisible character in the license",
+      { license: "custom", licenseText: "a\u202eb" },
+    ],
+    [
+      "a license that is too long",
+      { license: "custom", licenseText: "a".repeat(limits.licenseText + 1) },
+    ],
     ["line breaks in the edition", { edition: "1\n2" }],
     ["another hash", { sourceSha256: "0".repeat(64) }],
     ["another package", { package: "left-pad" }],
@@ -365,6 +397,74 @@ describe("malicious input", () => {
     const comment = commentOnRejected("```\n@everyone <img> `x`")
     expect(comment.match(/```/g)).toHaveLength(2)
     expect(escapeMarkdown("[a](https://x) <b>")).not.toMatch(/[[\]()<>]/)
+  })
+})
+
+describe("licenses", () => {
+  const readText = (license: string) =>
+    readFile(`licenses/${license}.txt`, "utf8")
+
+  test("a custom license is published in full", async () => {
+    const licenseText = "My license\n\n\tUse it as you like. <b>"
+    const { record, packageFiles } = await accept(
+      { license: "custom", licenseText },
+      source,
+      context(alice),
+    )
+    expect(record).toMatchObject({ license: "custom", licenseText })
+    const { packageFiles: verified } = await verifySubmission(
+      Buffer.from(formatRecord(record)),
+      createSourceParts(source),
+      { submitter: alice, isReviewed: false },
+      context(alice).registry,
+    )
+    expect(verified.get("LICENSE")).toBe(packageFiles.get("LICENSE"))
+    expect(packageFiles.get("LICENSE")).toBe(
+      `Test\nCopyright Someone\n\n${licenseText}\n`,
+    )
+    expect(JSON.parse(packageFiles.get("package.json") as string).license).toBe(
+      "SEE LICENSE IN LICENSE",
+    )
+    expect(createFontIndex([record], [], {}).fonts[0]?.license).toBe("custom")
+  })
+
+  test("well-known licenses are recognized", async () => {
+    for (const license of spdxLicenses) {
+      expect(await identifyLicense(await readText(license))).toContain(license)
+    }
+    const mit = (await readText("MIT"))
+      .replace(/([a-z]) ([a-z])/g, "$1\r\n$2")
+      .replace("MIT License", "The MIT License (MIT)")
+      .replace(/<year>[^>]*>/, "2020 Someone\nAll rights reserved.")
+    expect(await identifyLicense(mit)).toEqual(["MIT"])
+    expect(await identifyLicense(await readText("GPL-2.0-only"))).toEqual([
+      "GPL-2.0-only",
+      "GPL-2.0-or-later",
+    ])
+  })
+
+  test("a changed license is not the well-known one", async () => {
+    const mit = await readText("MIT")
+    for (const text of [
+      `${mit}\nNot for commercial use.`,
+      mit.replace("without restriction", "with restriction"),
+      "MIT",
+    ]) {
+      expect(await identifyLicense(text)).toEqual([])
+    }
+  })
+
+  test("a file becomes plain text", async () => {
+    const read = (text: string) => parseLicenseText(Buffer.from(text))
+    expect(read("\ufeffa\r\nb\rc\fd\te\n")).toBe("a\nb\ncd\te")
+    expect(() => parseLicenseText(Uint8Array.of(0xa9))).toThrow("UTF-8")
+    await expect(readLicenseFile("test/notes.mid")).rejects.toThrow()
+  })
+
+  test("records have the text of every custom license", async () => {
+    for (const record of await loadRecords(".")) {
+      await checkLicense(record)
+    }
   })
 })
 

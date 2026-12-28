@@ -1,6 +1,7 @@
 import { z } from "zod"
 import { type FontInfo, limits, type SubmittedFont } from "./font.ts"
 import { sha256 } from "./hash.ts"
+import { checkLicense } from "./license.ts"
 import type { NameTransfers } from "./names.ts"
 import {
   createFontPackage,
@@ -81,6 +82,8 @@ export async function prepareSubmission(
   checkOwnership(font, submitter, records, transfers)
   checkTime(font.id, acceptedAt, packageVersion, records, now, isReviewed)
 
+  await rejectOnError(() => checkLicense(font))
+
   const owner = submitter.login.toLowerCase()
   const instruments = await rejectOnError(() => splitSoundFont(source))
   const related = compareWithRecords(font, instruments, records, isReviewed)
@@ -158,7 +161,8 @@ export async function verifySubmission(
   const source = await rejectOnError(() =>
     joinSourceParts(sourceParts, claimed.sourceSha256),
   )
-  const { id, edition, name, description, author, license, copyright } = claimed
+  const { id, edition, name, description, author, copyright } = claimed
+  const { license, licenseText } = claimed
   const prepared = await prepareSubmission(
     {
       id,
@@ -167,6 +171,7 @@ export async function verifySubmission(
       description,
       author,
       license,
+      ...(licenseText === undefined ? {} : { licenseText }),
       copyright,
     },
     source,

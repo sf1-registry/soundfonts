@@ -5,7 +5,11 @@
 ## manifest.json
 
 The SoundFont (`id`: its name in the registry, `owner`: who submitted it, name, author, license, `sourceSha256` of the original file) and its
-`instruments`:
+`instruments`. `license` is an [SPDX identifier](https://spdx.org/licenses/), or `custom`. Then
+`licenseText` has the whole license. The file `LICENSE` has the text in either case.
+Packages from before 2026-12-28 can have a name that starts with `LicenseRef-` instead of `custom`.
+
+An instrument has:
 
 | Field | Meaning |
 | --- | --- |

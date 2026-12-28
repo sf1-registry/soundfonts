@@ -1,10 +1,10 @@
 import { z } from "zod"
 
 /**
- * Licenses that allow redistributing modified copies. Adding one here is a
- * decision about what the registry accepts. The text goes into licenses/.
+ * Well-known licenses that allow redistributing modified copies, by their SPDX
+ * identifiers. Their texts are in licenses/. Others are "custom".
  */
-export const acceptedLicenses = [
+export const spdxLicenses = [
   "0BSD",
   "Apache-2.0",
   "BSD-2-Clause",
@@ -20,13 +20,10 @@ export const acceptedLicenses = [
   "GPL-3.0-or-later",
   "MIT",
   "Unlicense",
-  // Only for GeneralUser GS and what is made from it
-  "LicenseRef-GeneralUser-GS-2.0",
-  // Only for the free SoundFonts of NTONYX and what is made from them
-  "LicenseRef-NTONYX-Free",
-  // Only for the SoundFonts of Ethan Winer and what is made from them
-  "LicenseRef-Ethan-Winer",
 ] as const
+
+export const licenseSchema = z.enum([...spdxLicenses, "custom"])
+export type License = z.infer<typeof licenseSchema>
 
 export const limits = {
   instruments: 1000,
@@ -38,6 +35,8 @@ export const limits = {
   recordBytes: 4 * 1024 * 1024,
   /** Characters */
   description: 300,
+  /** The GPL has 35,000 */
+  licenseText: 100_000,
   /** GitHub warns above 50 MB and refuses files above 100 MB */
   sourcePartBytes: 45 * 1024 * 1024,
   sourceBytes: 250 * 1024 * 1024,
@@ -54,6 +53,18 @@ const text = (max: number) =>
     .min(1)
     .max(max)
     .regex(/^[^\p{C}\p{Zl}\p{Zp}]+$/u, "has characters that are not printable")
+    .refine((s) => s.trim() === s, "starts or ends with a space")
+
+/** The same with line breaks and tabs */
+const multilineText = (max: number) =>
+  z
+    .string()
+    .min(1)
+    .max(max)
+    .refine(
+      (s) => !/[^\P{C}\n\t]|[\p{Zl}\p{Zp}]/u.test(s),
+      "has characters that are not printable",
+    )
     .refine((s) => s.trim() === s, "starts or ends with a space")
 
 const slug = (max: number) =>
@@ -81,7 +92,9 @@ export const fontInfoSchema = z.strictObject({
   name: text(100),
   description: text(limits.description),
   author: text(100),
-  license: z.enum(acceptedLicenses),
+  license: licenseSchema,
+  /** In full. Can only be missing if the license is a well-known one */
+  licenseText: multilineText(limits.licenseText).optional(),
   copyright: text(200),
 })
 export type FontInfo = z.infer<typeof fontInfoSchema>

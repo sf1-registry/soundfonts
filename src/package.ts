@@ -1,7 +1,8 @@
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises"
-import { dirname, join, resolve } from "node:path"
+import { mkdir, rm, writeFile } from "node:fs/promises"
+import { dirname, join } from "node:path"
 import { limits, type SubmittedFont } from "./font.ts"
 import { sha256 } from "./hash.ts"
+import { licenseTextOf } from "./license.ts"
 import { holderOf, type NameTransfers } from "./names.ts"
 import type { RecommendedFiles } from "./recommended.ts"
 import { type FontRecord, sourceName } from "./records.ts"
@@ -11,8 +12,6 @@ const packageScope = "@sf1"
 /** Every version of this package holds one SoundFont */
 export const fontPackageName = `${packageScope}/soundfonts`
 export const indexPackageName = `${packageScope}/index`
-
-const licensesDir = resolve(import.meta.dirname, "..", "licenses")
 
 const toJson = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`
 
@@ -91,17 +90,18 @@ export async function createFontPackage(
   packageVersion: string,
 ): Promise<Map<string, string | Uint8Array>> {
   const manifestJson = toJson(manifest)
-  const licenseText = await readFile(
-    join(licensesDir, `${manifest.license}.txt`),
-    "utf8",
-  )
+  const licenseText = await licenseTextOf(manifest)
   const files = new Map<string, string | Uint8Array>([
     [
       "package.json",
       toJson({
         ...packageJson(fontPackageName, packageVersion),
         description: `Instruments of the SoundFont ${manifest.id}`,
-        license: manifest.license,
+        // What npm wants for a license without an SPDX identifier
+        license:
+          manifest.license === "custom"
+            ? "SEE LICENSE IN LICENSE"
+            : manifest.license,
         types: "./index.d.ts",
         // Finds the package again if a run stops after publishing
         sf1: {
@@ -114,7 +114,10 @@ export async function createFontPackage(
     ["index.js", createIndexJs(manifest)],
     ["index.d.ts", indexDts],
     ["README.md", createReadme(manifest, packageVersion)],
-    ["LICENSE", `${manifest.name}\n${manifest.copyright}\n\n${licenseText}`],
+    [
+      "LICENSE",
+      `${manifest.name}\n${manifest.copyright}\n\n${licenseText.trimEnd()}\n`,
+    ],
     ...createInstrumentFiles(manifest.instruments, instruments),
   ])
   const size = [...files.values()].reduce((sum, f) => sum + f.length, 0)
@@ -151,6 +154,7 @@ export interface FontIndex {
     name: string
     description: string
     author: string
+    /** An SPDX identifier, or "custom". LICENSE in the package has the text */
     license: string
     /** The files that were submitted under this name, oldest first */
     files: {
@@ -469,7 +473,10 @@ export interface Font {
   name: string
   description: string
   author: string
+  /** An SPDX identifier, or \`custom\` */
   license: string
+  /** The file LICENSE always has the text */
+  licenseText?: string
   copyright: string
   sourceSha256: string
   /** Files are only the same if they were split by the same version */
@@ -512,7 +519,7 @@ The format is described in the [documentation](https://github.com/sf1-registry/s
 
 ## License
 
-${manifest.license}. ${escapeMarkdown(manifest.copyright)}
+${manifest.license === "custom" ? "A license of its own" : manifest.license}, in the file LICENSE. ${escapeMarkdown(manifest.copyright)}
 
 Changes from the original: split per preset, instruments compressed to Ogg Vorbis where that
 makes them smaller, presets moved to program 0. The original file has the sha256

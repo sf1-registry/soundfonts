@@ -27,14 +27,19 @@ pnpm sf1 submit my.sf2 --id my-soundfont --name "My SoundFont" \
   --license CC-BY-4.0 --copyright "Copyright 2026 Who made it" --yes
 ```
 
+For a license that is not in the list of `--help`, give all of its text instead:
+`--license-file LICENSE.txt`, a text file in UTF-8. If the author only wrote some sentences on a
+website, copy them into a file, with the address and the date. A well-known license is recognized
+by its text. Every other one is published as `custom`, with the text.
+
 In a terminal, `submit` asks for what is missing, unless there is `--yes`. Without a terminal it
 never asks. `check` instead of `submit` does the same without sending anything, and `--help`
 lists all options.
 
 ## What you may submit
 
-- **You have the right to publish it.** The license allows everybody to redistribute modified
-  copies, and `src/font.ts` lists the ones to choose from. Sounds from games, commercial
+- **You have the right to publish it.** Any license is possible that allows everybody to redistribute
+  modified copies. Sounds from games, commercial
   libraries or hardware ROMs need the permission of their owner. The program cannot check this,
   so it is your responsibility. SoundFonts that break this rule are removed, and accounts can be
   blocked.
