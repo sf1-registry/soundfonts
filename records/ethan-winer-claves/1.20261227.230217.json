@@ -1,0 +1,36 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ethan-winer-claves",
+  "name": "Ethan Winer Claves",
+  "description": "Claves in stereo at four velocity levels, with 20 cents between keys",
+  "author": "Ethan Winer",
+  "license": "LicenseRef-Ethan-Winer",
+  "copyright": "Ethan Winer, https://ethanwiner.com",
+  "sourceSha256": "003e96f2e46a5bf21b022a67df75a3a2dde92f5d5fd773c560e13f1a66f95f44",
+  "splitterVersion": 2,
+  "commit": "8ad077950dc0fa4d3517fc4506277c82b6286469",
+  "acceptedAt": "2026-12-27T23:02:17.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261227.230217",
+  "instruments": [
+    {
+      "id": "ethan-s-claves",
+      "name": "Ethan's Claves",
+      "format": "sf3",
+      "sha256": "a7cfb997cc1ee14ad9ccc8d6cba581984715f4c45bde677e2c8d52f18e1f128f",
+      "sound": "5deb3dd1edb92cabbac6919bfff11aeb",
+      "samples": [
+        "2bcc86f5c8f84286115107c6426f27a3",
+        "a052758b9a0a8c9cecfb87b5134eddd9",
+        "a3853429cc0c0fe57b7b7f87d0570f84",
+        "a8ad1dacde2b673f8e61d650c4b472fd",
+        "d19d038a3171c5d4ef8f388602fbe4df",
+        "de0b27977ea9d7eb348fea93293085ce",
+        "e060c1c87fce3f3ae2963cfa6dde8c21",
+        "e815c9759f45fc4a69aa11c46c8a4098"
+      ]
+    }
+  ]
+}

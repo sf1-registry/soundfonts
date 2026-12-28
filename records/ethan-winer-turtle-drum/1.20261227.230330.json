@@ -1,0 +1,36 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ethan-winer-turtle-drum",
+  "name": "Ethan Winer Turtle Drum",
+  "description": "Drum hand made by a Native American in 1990, in stereo at four velocity levels",
+  "author": "Ethan Winer",
+  "license": "LicenseRef-Ethan-Winer",
+  "copyright": "Ethan Winer, https://ethanwiner.com",
+  "sourceSha256": "96001c88fa9ae9f22cb8da05b6fbdac242bd43acb9a9260d855b15a23aaf913b",
+  "splitterVersion": 2,
+  "commit": "28da4ad5855282a3e2bd2f237ece0deb24539c2f",
+  "acceptedAt": "2026-12-27T23:03:30.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261227.230330",
+  "instruments": [
+    {
+      "id": "turtle-drum",
+      "name": "Turtle Drum",
+      "format": "sf3",
+      "sha256": "f75a3a64e0cff9545673f811da8fde28f7c6c4222ed7e42e0fa72e55e38326ee",
+      "sound": "1bfb34d8245d31b24eba215c9a092d12",
+      "samples": [
+        "21349b8ab8b5a1adf29718efa68ef30f",
+        "45f18f29660ad0a07644efbd83e6dd16",
+        "7bf54d4c35f777c4664b629098af5175",
+        "9f641d8fba0e26ea879d11a5afd7215c",
+        "bce04cbc3692da762770a5f1b6785cdf",
+        "d89a87f4addee23d2d9cdfc7e29ae2e8",
+        "ea5ba724c1e37511489f989e936fc5bf",
+        "f3e19cffba30dd80d1dfebf90d5369c7"
+      ]
+    }
+  ]
+}

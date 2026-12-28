@@ -1,0 +1,32 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ethan-winer-tubular-bells",
+  "name": "Ethan Winer Tubular Bells",
+  "description": "Tubular bells, a loud and a soft sample stretched across the keyboard",
+  "author": "Ethan Winer",
+  "license": "LicenseRef-Ethan-Winer",
+  "copyright": "Ethan Winer, https://ethanwiner.com",
+  "sourceSha256": "23220cf4d078567de5c5f6db3f5d99990cb052bb21ba4a5f5a22e22c16f6ae39",
+  "splitterVersion": 2,
+  "commit": "40350540828bdd7bf44290c08980d5b6b45e6131",
+  "acceptedAt": "2026-12-27T23:03:22.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261227.230322",
+  "instruments": [
+    {
+      "id": "chuck-s-tubulars",
+      "name": "Chuck's Tubulars",
+      "format": "sf3",
+      "sha256": "ff4cf39c52649518af3a481d09849dbc5efda7d7e656f2567f6f5317de51aa9d",
+      "sound": "64c31f43fd3980b83ac1a0b9ee6a98fd",
+      "samples": [
+        "4997e2290e515842ac9f3c2b2854b2e9",
+        "7a50262c9978be89140068bd8ba4d658",
+        "a40cd73579cca00967ed77bbf704f52b",
+        "b35cc3e0cdc2efa17f0f9a1383678a07"
+      ]
+    }
+  ]
+}
