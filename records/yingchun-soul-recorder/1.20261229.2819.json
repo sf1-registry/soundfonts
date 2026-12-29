@@ -1,0 +1,38 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "yingchun-soul-recorder",
+  "name": "Plastic Recorder (Yingchun Soul)",
+  "description": "Plastic recorder, recorded with a mobile phone",
+  "author": "Yingchun Soul",
+  "license": "CC0-1.0",
+  "copyright": "Yingchun Soul, CC0 1.0. https://github.com/NeoSoundFonts/yingchun-plastic-recorder",
+  "sourceSha256": "9828d469e8db60235999026a339a2f0f1186ec304007e9520b77ddb3a3587ea0",
+  "splitterVersion": 2,
+  "commit": "7db6b07f633371dba5faa99e65a1297ad58f0767",
+  "acceptedAt": "2026-12-29T00:28:19.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261229.2819",
+  "instruments": [
+    {
+      "id": "recorder",
+      "name": "Recorder",
+      "format": "sf3",
+      "sha256": "bbd3f0d506965fb01bc465b82792e92aeed98b5c6f100d4d75e163a6df7f2907",
+      "sound": "8c083e6953b2f0f26522e013baa46115",
+      "samples": [
+        "27b752f428cf0c58dc64117408030445",
+        "2c39873c7f79531b24d9be6c79e3cef5",
+        "33b9e2332c106e888d98c2083cf14e1e",
+        "3ab32e5c8015cc5f0a7b5debdb17fa6b",
+        "3eeedc218628543de5cfa3eb251fd65d",
+        "4c4e234906adb1516bdff3f2a8ffa331",
+        "62914800557c27e3e3d788266b011ed5",
+        "637f9887c5f62dbf8873b185d2c38112",
+        "8713db2fe773cd5222521a89cd3eaf47",
+        "a53f6f6f681c4966df90f222ac9f1168"
+      ]
+    }
+  ]
+}
