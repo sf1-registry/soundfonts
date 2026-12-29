@@ -1,0 +1,50 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "pattingthestar-khim",
+  "name": "Khim (pattingthestar)",
+  "description": "Khim, a Thai hammered dulcimer",
+  "author": "pattingthestar, Yingchun Soul",
+  "license": "CC0-1.0",
+  "copyright": "Recorded by pattingthestar, SoundFont by Yingchun Soul, CC0 1.0. https://github.com/NeoSoundFonts/pattingthestar-instruments",
+  "sourceSha256": "70dbf5a471857948c690d96560d4def6035306ada6e6c3a9664d0de6446efcfe",
+  "splitterVersion": 2,
+  "commit": "a02eeb296a55db0d6d1791baf75fd0eef4f7dc6a",
+  "acceptedAt": "2026-12-29T00:27:50.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261229.2750",
+  "instruments": [
+    {
+      "id": "khim",
+      "name": "Khim",
+      "format": "sf3",
+      "sha256": "79b880af192bc7a523a1b2fd787ea79bf3395bea3f2610dca44d1a5bf4a79b11",
+      "sound": "5df8fc6ad4dc5a2efcb10bc560a8f818",
+      "samples": [
+        "1c9381cceecbd1101e756ebce0b48c9c",
+        "3c82377eb0ae9eab971ff298b42d553c",
+        "508f9627d2ec5f096e43893a1b3e8945",
+        "51ea61576f60ca81d69743d01ae149c9",
+        "52ea346c9e06156e7453ca90b06ebafe",
+        "55289086af9edbdfaa64b973683a2713",
+        "5ce26c30a886ffc33924106d4716a86e",
+        "649937e5a93fff9abe2909d5917aa28d",
+        "6bc029cc0b67561f7a0bb9ea24c70e2d",
+        "7bffcb2076ed6702fc13c7fd8ede503f",
+        "84f07bf64245b8f28db16979d704885e",
+        "8c5d364e06bb92ccc56c50f6efe274d6",
+        "93399fb6dcbee8f56ec74a3f5736b215",
+        "a75bdc903f9efb73ef9eee795336c4e5",
+        "a928050bedfdc3f29953dca2c269e849",
+        "b23446955f44b6e0508afadd61049c90",
+        "bee4bf0c17fb89dcaf35923f71981aa9",
+        "c6502d002270ca4dd56da0dd3e32f662",
+        "d4e6c618f6763f6d870e6a9adacf4fb5",
+        "f3e2305c55f78417de71dd9c83958b86",
+        "f43c9cb9d993f97534523f234666fc71",
+        "fcb768b20c14a3bbcc967e7b46c37f43"
+      ]
+    }
+  ]
+}
