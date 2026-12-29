@@ -1,0 +1,44 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "pattingthestar-beixiao",
+  "name": "Beixiao (pattingthestar)",
+  "description": "Beixiao, a Chinese end-blown flute, with loops",
+  "author": "pattingthestar, Yingchun Soul",
+  "license": "CC0-1.0",
+  "copyright": "Recorded by pattingthestar, SoundFont by Yingchun Soul, CC0 1.0. https://github.com/NeoSoundFonts/pattingthestar-instruments",
+  "sourceSha256": "7332560557be07b8fece41ec6075e895967c4993473064d84d80c7f9dd3a792c",
+  "splitterVersion": 2,
+  "commit": "a12c8921acae6bb985c003c2f42915ce4597ff4d",
+  "acceptedAt": "2026-12-29T00:28:11.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261229.2811",
+  "instruments": [
+    {
+      "id": "beixiao",
+      "name": "Beixiao",
+      "format": "sf3",
+      "sha256": "483429f81b67b986c01c036b984ca279fdc8d43f24c285249dd6e48a7b03afc6",
+      "sound": "a8779d6b0f796c5cdb0e00d76fcf9dc3",
+      "samples": [
+        "3459bcfaaaf1c33879ae93212cf39291",
+        "4c3f05e132f48b6a1fb1c82f66080b56",
+        "7223d693e84151990c9bf766e0200bba",
+        "735b64c460d7423bd24fca051aa68850",
+        "7fb4861b9f276d84acc2f2ecdf02820d",
+        "8c7e6aa3cc6b898b071b74a0ed830c51",
+        "8f21a69a2cc3d18e2105d7e02b5f3c55",
+        "9beaf81d6b2ce342827a1903991f72ee",
+        "9cd14d192bf4738260a583c033496232",
+        "9f3bb407aaeb92a38baeeb4b855e5aad",
+        "af34fd4dbf5e319a1b3138cdebde3bfc",
+        "c2358505a29a7aeeadd8b942b27be03b",
+        "c65d27c2c0e6ad5df1a524ab702bd0ac",
+        "ea8021369e13accad31d5f0c95df63a0",
+        "eb85ffd693d3810fa66de2f8024c7fdc",
+        "f2f362d4cacff228b18a23a677fec8fb"
+      ]
+    }
+  ]
+}
