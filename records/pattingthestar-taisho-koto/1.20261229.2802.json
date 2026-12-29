@@ -1,0 +1,48 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "pattingthestar-taisho-koto",
+  "name": "Taisho Koto (pattingthestar)",
+  "description": "Taisho koto, a Japanese string instrument with keys",
+  "author": "pattingthestar, Yingchun Soul",
+  "license": "CC0-1.0",
+  "copyright": "Recorded by pattingthestar, SoundFont by Yingchun Soul, CC0 1.0. https://github.com/NeoSoundFonts/pattingthestar-instruments",
+  "sourceSha256": "01d756d2de69a4b84d0e9642a8af0cbcb651b29d0e6eec5e50306d0be4e7e660",
+  "splitterVersion": 2,
+  "commit": "e23f942c72cf609f68968e40db71f380901b84b8",
+  "acceptedAt": "2026-12-29T00:28:02.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261229.2802",
+  "instruments": [
+    {
+      "id": "taisho-koto",
+      "name": "Taisho Koto",
+      "format": "sf3",
+      "sha256": "c02e2c30372146e3f6e770d2dbddf6b312fbc94e13c948a9c42921f55f52f3bc",
+      "sound": "05c801bb708c182312dff6818a774b6f",
+      "samples": [
+        "0385657bf9c8688d08d40aa57c5a5813",
+        "0f5cba5e30b1613f32c81b2070a80bff",
+        "1a3f6b303cbb0a3b1ad31e424bd48533",
+        "1bb859dd43a692611eb3b649b78bcbf0",
+        "1dc781d468ccf2efdd2aa4118a674df6",
+        "1e2e5b551cc94cc0f928cad327d9d544",
+        "304cc854d95fb303afc82a89cecc0487",
+        "327be1a2cdeb6700df07a6fb254a8ecd",
+        "368057e0c3a7403d993f433a9a73c76d",
+        "43b46940c25e023f0af1589f601c7a64",
+        "5591b22f594eb3d5bcd609e863bbf7af",
+        "5b8df785264df9d2d7bee92af79653de",
+        "79e3c3fd1c195cd3dda99f5298bff12d",
+        "a44ce3c44d4d394800e45518239581ce",
+        "a86395718b786b070e4465f1cc47712d",
+        "b650a1d68e3a033d5c237234c1f910eb",
+        "c27dcf562bf782e4c1d4abe51d42af97",
+        "c2c065af134a0406250174f2064a36dc",
+        "d8f728249ed6aa045c04e89cbbdfe3b6",
+        "faf5e2cb69822443bbef4fbc635f5133"
+      ]
+    }
+  ]
+}
