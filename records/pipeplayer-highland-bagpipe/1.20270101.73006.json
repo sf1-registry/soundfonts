@@ -1,0 +1,38 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "pipeplayer-highland-bagpipe",
+  "name": "PipePlayer Highland Bagpipe",
+  "description": "Great Highland bagpipe chanter, with the drones on key 36. Made from IowaSpaceWizard's recordings, Freesound pack 29644. Sounds about 1.5 to 2 semitones above the written pitch, like the real instrument",
+  "author": "IowaSpaceWizard (samples), brokosz (SoundFont)",
+  "license": "CC0-1.0",
+  "copyright": "IowaSpaceWizard, CC0 1.0. https://github.com/brokosz/PipePlayer",
+  "sourceSha256": "957dbe398bcbd5b70b769c4fe0998a260c7e4461168b13f78fe4dc259f4147f7",
+  "splitterVersion": 2,
+  "commit": "3ca52d3430137b86012b3b33a9ec84217042cf0d",
+  "acceptedAt": "2027-01-01T07:30:06.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20270101.73006",
+  "instruments": [
+    {
+      "id": "highland-bagpipe-fs",
+      "name": "Highland Bagpipe FS",
+      "format": "sf3",
+      "sha256": "8a7bbfad3be68132d850f045ee88e3f0ce4974996e6ea374eb62693d5a3f2cb2",
+      "sound": "ccba47ff39fb47104e4cb5afe84db64a",
+      "samples": [
+        "03dbe5ca3ec8b0df3d44bf7a88722196",
+        "1dad433bdd6ce2943bd8e2a2a9fdb14c",
+        "1fb7153434b06a5f9496ae2b5dbf1d77",
+        "2955bd246ce408c9bebe5d7dabd65c07",
+        "3b823fff909a0b6abe7621ca554e26ae",
+        "621183d8cbf999399e81c4b04cfcdc9a",
+        "888abf69f972c0f9512fd89bb3396711",
+        "9940689bd278b649b9c6dffd4f974871",
+        "b4414a92d5789b718c976b96c0a4c528",
+        "ebd69688d2a8b9e38740dbb124e431d1"
+      ]
+    }
+  ]
+}
